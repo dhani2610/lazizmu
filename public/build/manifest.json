@@ -1,0 +1,89 @@
+{
+  "_ajax-B1aaMpX-.js": {
+    "file": "assets/ajax-B1aaMpX-.js",
+    "name": "ajax"
+  },
+  "node_modules/bootstrap-icons/font/fonts/bootstrap-icons.woff": {
+    "file": "assets/bootstrap-icons.woff",
+    "src": "node_modules/bootstrap-icons/font/fonts/bootstrap-icons.woff"
+  },
+  "node_modules/bootstrap-icons/font/fonts/bootstrap-icons.woff2": {
+    "file": "assets/bootstrap-icons.woff2",
+    "src": "node_modules/bootstrap-icons/font/fonts/bootstrap-icons.woff2"
+  },
+  "resources/css/app.css": {
+    "file": "assets/app.css",
+    "src": "resources/css/app.css",
+    "isEntry": true
+  },
+  "resources/css/tailwind.css": {
+    "file": "assets/tailwind.css",
+    "src": "resources/css/tailwind.css",
+    "isEntry": true
+  },
+  "resources/images/favicon.png": {
+    "file": "assets/favicon.png",
+    "src": "resources/images/favicon.png"
+  },
+  "resources/images/fg.svg": {
+    "file": "assets/fg.svg",
+    "src": "resources/images/fg.svg"
+  },
+  "resources/images/icon-charity.svg": {
+    "file": "assets/icon-charity.svg",
+    "src": "resources/images/icon-charity.svg"
+  },
+  "resources/images/icon-dakwah.svg": {
+    "file": "assets/icon-dakwah.svg",
+    "src": "resources/images/icon-dakwah.svg"
+  },
+  "resources/images/icon-economy.svg": {
+    "file": "assets/icon-economy.svg",
+    "src": "resources/images/icon-economy.svg"
+  },
+  "resources/images/icon-education.svg": {
+    "file": "assets/icon-education.svg",
+    "src": "resources/images/icon-education.svg"
+  },
+  "resources/images/icon-health.svg": {
+    "file": "assets/fg.svg",
+    "src": "resources/images/fg.svg"
+  },
+  "resources/images/logo.svg": {
+    "file": "assets/logo.svg",
+    "src": "resources/images/logo.svg"
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-C27sp76i.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true
+  },
+  "resources/js/dashboard/donasi.explore.js": {
+    "file": "assets/donasi.explore-hGDUJb6z.js",
+    "name": "donasi.explore",
+    "src": "resources/js/dashboard/donasi.explore.js",
+    "isEntry": true,
+    "imports": [
+      "_ajax-B1aaMpX-.js"
+    ]
+  },
+  "resources/js/dashboard/donate.js": {
+    "file": "assets/donate-eiMy-Mn2.js",
+    "name": "donate",
+    "src": "resources/js/dashboard/donate.js",
+    "isEntry": true,
+    "imports": [
+      "_ajax-B1aaMpX-.js"
+    ]
+  },
+  "resources/js/dashboard/home.js": {
+    "file": "assets/home-hGDUJb6z.js",
+    "name": "home",
+    "src": "resources/js/dashboard/home.js",
+    "isEntry": true,
+    "imports": [
+      "_ajax-B1aaMpX-.js"
+    ]
+  }
+}

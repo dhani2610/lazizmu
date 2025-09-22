@@ -1,0 +1,1 @@
+import{l as o,d as t}from"./ajax-B1aaMpX-.js";$(document).on("DOMContentLoaded",function(){d()});$(document).on("click",".tab-donasi",function(){let a=$(this).data("kategori"),n=t+"/"+a;o(n,function(i){$(".tab-donasi-value").html(i)})});function d(){o(t,function(a){$(".tab-donasi-value").html(a)})}

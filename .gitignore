@@ -1,0 +1,31 @@
+# Laravel specific
+/vendor
+/node_modules
+/public/storage
+/storage
+
+# Environment files
+.env
+.env.*
+.phpunit.result.cache
+
+# Compiled files
+/bootstrap/cache/*.php
+
+# IDE & OS files
+/.idea
+/.vscode
+.DS_Store
+Thumbs.db
+
+# NPM/Yarn logs
+npm-debug.log
+yarn-error.log
+
+# Composer logs
+composer.lock
+
+# Other backups
+*.sql
+*.zip
+*.tar.gz

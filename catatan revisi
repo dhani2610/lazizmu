@@ -1,0 +1,10 @@
+1. dashboard
+-controller
+-view
+2. visi misi
+- crud
+3. struktur organisasi
+-crud
+
+
+ln -s /home/lazismu1/lazismu.lazismukotapasuruan.org/storage/app/public storage

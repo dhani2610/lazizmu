@@ -1,0 +1,1 @@
+import{s as n,a as t}from"./ajax-B1aaMpX-.js";n("form_donate",t,function(s){if(s.status==!0)console.log(s),window.location.href="../donate-confirmasi/"+s.slug+"/"+s.transaksi_id;else{const o=s.errors;let e="";Object.keys(o).forEach(r=>{e+=`${r}: ${o[r].join(", ")} <br/>`}),$(".alert-message").html(e)}});

@@ -1,0 +1,343 @@
+/* @tailwind base;
+@tailwind components;
+@tailwind utilities; */
+
+@import "bootstrap/dist/css/bootstrap.min.css";
+@import "bootstrap-icons/font/bootstrap-icons.css";
+
+.gambar-donasi {
+    width: 100%;
+    height: 300px;
+    object-fit: cover; /* Pastikan gambar tetap rapi */
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+}
+
+.card-donasi {
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease-in-out;
+}
+
+.donasi-link {
+    text-decoration: none;
+    color: inherit;
+}
+
+.donasi-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.donasi-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.donasi-card:active {
+    transform: scale(0.95);
+}
+
+.card-donasi:hover {
+    transform: translateY(-5px);
+}
+
+.card-title {
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.bg-kategori {
+    background-color: #ed7a07;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 14px;
+    display: inline-block;
+}
+
+.card-text {
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.2em;
+    max-height: 6em;
+}
+
+.col-md-4 {
+    margin-bottom: 20px; /* Memberikan jarak antar kartu di semua ukuran layar */
+}
+
+/* RESPONSIVE DESIGN */
+
+/* Ukuran Tablet */
+@media (max-width: 992px) {
+    .col-md-4 {
+        flex: 0 0 50%;
+        max-width: 50%;
+    }
+}
+
+/* Ukuran HP */
+@media (max-width: 768px) {
+    .col-md-4 {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+
+    .gambar-donasi {
+        height: 250px;
+    }
+
+    .card-text {
+        -webkit-line-clamp: 4;
+        max-height: 4.8em;
+    }
+}
+
+.progress {
+    height: 11px;
+    border-radius: 10px;
+    background-color: #e9ecef;
+}
+
+.progress-bar {
+    font-size: 10px;
+    font-weight: bold;
+    text-align: center;
+    line-height: 15px;
+    border-radius: 10px;
+}
+
+.bg-progress-custom {
+    background-color: rgb(235, 187, 56);
+}
+
+.btn-lihat {
+    background-color: #ed7a07;
+    color: #fff;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 8px 12px;
+    border-radius: 20px; /* Membuat sudut melengkung */
+    transition: all 0.3s ease-in-out; /* Animasi halus */
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px; /* Jarak antara teks dan ikon */
+    border: none;
+}
+.btn-lihat:hover {
+    background: white; /* Gradasi lebih gelap saat hover */
+    transform: translateY(-2px); 
+    border: #ed7a07 1px solid !important;
+    color: #ed7a07;
+}
+.btn-lainnya {
+    background-color: #ed7a07;
+    color: #fff;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 8px 12px;
+    border-radius: 20px; /* Membuat sudut melengkung */
+    transition: all 0.3s ease-in-out; /* Animasi halus */
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px; /* Jarak antara teks dan ikon */
+    border: none;
+}
+
+.btn-lainnya:hover {
+    background: white; /* Gradasi lebih gelap saat hover */
+    transform: translateY(-2px); /* Efek mengangkat sedikit */
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2); /* Efek bayangan */
+}
+.card-pilar:hover {
+    background: white; /* Gradasi lebih gelap saat hover */
+    transform: translateY(-2px); /* Efek mengangkat sedikit */
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2); /* Efek bayangan */
+}
+
+.btn-lihat i {
+    font-size: 16px; /* Ukuran ikon */
+}
+
+.img-artikel {
+    width: 100%;
+    height: 100px;
+    object-fit: cover;
+}
+/* Efek hover untuk card */
+.pilar-card {
+    transition: all 0.3s ease-in-out;
+}
+.pilar-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Efek hover untuk ikon */
+.pilar-icon img {
+    transition: transform 0.3s ease-in-out;
+}
+.pilar-card:hover .pilar-icon img {
+    transform: scale(1.1);
+}
+
+body {
+    font-family: "Poppins", sans-serif;
+    background-color: #f8f9fa;
+}
+.btn-group .btn {
+    border-radius: 8px;
+    font-weight: bold;
+}
+.btn-group .btn:hover {
+    background-color: #0056b3;
+    color: white;
+}
+.card {
+    border-radius: 10px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+}
+.input-group-text {
+    background-color: #e9ecef;
+    font-weight: bold;
+}
+input.form-control {
+    border-radius: 8px;
+}
+.form-label {
+    font-weight: 500;
+}
+/* Perbaiki nama kelas dari .btn-waring menjadi .btn-warning */
+.btn-warning {
+    background-color: #fba44c !important; /* Warna kuning oranye */
+    color: #fff !important;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 8px 12px;
+    border-radius: 20px; /* Membuat sudut melengkung */
+    border: none;
+    transition: all 0.3s ease;
+}
+
+.btn-selengkapnya {
+    background-color: #ed7a07;
+    color: #fff;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 10px 16px;
+    border-radius: 25px; /* Membuat sudut lebih lembut */
+    transition: all 0.4s ease-in-out; /* Animasi lebih halus */
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px; /* Jarak antara teks dan ikon */
+    border: none;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+}
+.btn-selengkapnya:hover {
+    background-color: #ffffff;
+    color: #ed7a07 !important;
+    border: #ed7a07 1px solid !important;
+    padding: 10px 16px;
+    border-radius: 25px; /* Konsisten dengan desain utama */
+    transition: all 0.4s ease-in-out; /* Animasi lebih halus */
+    box-shadow: 0px 6px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* Warna tombol aktif lebih mencolok */
+.btn-warning.active {
+    background-color: #ed7a07 !important; /* Warna lebih gelap untuk aktif */
+    border-color: #d06a06 !important;
+}
+
+.bg-warning {
+    background-color: #fba44c !important; /* Warna kuning oranye */
+}
+
+/* Styling untuk Modal */
+.custom-modal {
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    background: rgb(255, 255, 255);
+    position: relative;
+    animation: fadeInUp 0.4s ease-in-out;
+}
+
+/* Animasi Modal */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Tombol Close (X) */
+.btn-close {
+    position: relative;
+    top: 15px;
+    right: 15px;
+    background: rgba(0, 0, 0, 0.6);
+    color: white;
+    border: none;
+    font-size: 20px;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: 0.3s;
+    z-index: 1;
+}
+
+.btn-close:hover {
+    background: rgba(0, 0, 0, 0.8);
+    color: #fff;
+}
+
+/* Menambahkan efek hover pada gambar */
+img.rounded-3 {
+    transition: transform 0.3s ease-in-out;
+}
+
+img.rounded-3:hover {
+    transform: scale(1.05);
+}
+
+.bg-footer {
+    background-image: url("/images/bg-footer.jpg");
+    background-repeat: no-repeat;
+    background-position: left bottom; /* Pojok kiri bawah */
+    background-size: auto; /* Menyesuaikan ukuran asli gambar */
+    background-color: #f8f9fa; /* Warna latar belakang agar tetap terlihat jika gambar tidak memenuhi */
+}
+
+footer a {
+    text-decoration: none;
+}
+
+footer a:hover {
+    color: orange;
+}
+
+footer {
+    position: relative;
+    bottom: 0;
+    width: 100%;
+    background-color: #f8f9fa; /* Warna background footer */
+}
