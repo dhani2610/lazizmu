@@ -97,6 +97,41 @@
                         </nav>
                     </div>
                     <div>
+
+                        @if (session('user_role') == 'admin')
+                            <p class="px-4 text-xs font-semibold tracking-widest text-gray-400 uppercase">Laporan</p>
+
+                            <a href="{{ url('admin/penerimaan') }}"
+                                class="items-center rounded-lg px-4 py-2.5 text-sm font-medium text-gray-200 group
+                  flex cursor-pointer transition-all duration-200 hover:bg-gray-800">
+                                <span class="flex items-center justify-center">
+                                    <span class="flex items-center justify-center">
+                                        <span class="flex items-center justify-center flex-shrink-0 w-5 h-5 mr-4">
+                                            <span class="flex items-center justify-center w-full h-full">
+                                                <i class="bi bi-send-check"></i>
+                                            </span>
+                                        </span>
+                                    </span>
+                                </span>
+                                <span>Penerimaan Dana</span>
+                            </a>
+                            <a href="{{ url('admin/pengeluaran') }}"
+                                class="items-center rounded-lg px-4 py-2.5 text-sm font-medium text-gray-200 group
+                  flex cursor-pointer transition-all duration-200 hover:bg-gray-800">
+                                <span class="flex items-center justify-center">
+                                    <span class="flex items-center justify-center">
+                                        <span class="flex items-center justify-center flex-shrink-0 w-5 h-5 mr-4">
+                                            <span class="flex items-center justify-center w-full h-full">
+                                                <i class="bi bi-send-check"></i>
+                                            </span>
+                                        </span>
+                                    </span>
+                                </span>
+                                <span>Pengeluaran Dana</span>
+                            </a>
+                        @endif
+                    </div>
+                    <div>
                         <p class="px-4 text-xs font-semibold tracking-widest text-gray-400 uppercase">Content</p>
                         <nav class="mt-4 space-y-1 bg-top bg-cover">
 
@@ -346,6 +381,8 @@
                     <span>Pencairan Komisi</span>
                 </a>
             @endif
+
+
             <div class="pb-4 mt-auto">
                 <nav class="bg-top bg-cover">
 

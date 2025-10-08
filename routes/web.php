@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Dashboard\PenyaluranDanaController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Dashboard\HomeController;
 use App\Http\Controllers\Admin\UserAdminController;
@@ -32,6 +33,8 @@ use App\Http\Controllers\Dashboard\StrukturManajemenController;
 use App\Http\Controllers\Admin\LatarBelakangAdminController;
 use App\Http\Controllers\Admin\AffiliatorUserController;
 use App\Http\Controllers\PencairanKomisiController;
+use App\Http\Controllers\PenerimaanController;
+use App\Http\Controllers\PengeluaranController;
 use Livewire\Livewire;
 
 // user
@@ -47,6 +50,7 @@ Route::get('visi-misi', [VisiMisiController::class, 'index']);
 Route::get('content/news', [BeritaViewController::class, 'index']);
 Route::get('content/artikel', [ArtikelViewController::class, 'index']);
 Route::get('konsultasi', [KonsultasiController::class, 'index']);
+Route::get('penyaluran-dana', [PenyaluranDanaController::class, 'index']);
 Route::get('donasi/{url}', [DonasiDetailController::class, 'index']);
 Route::post('donate-proses', [DonateConntroller::class, 'donateProses']);
 Route::get('donate/{url}', [DonateConntroller::class, 'donateForm']);
@@ -86,8 +90,15 @@ Route::middleware('auth')->group(function () {
         Route::get('struktur-organisasi', [StrukturOrganisasiAdminController::class, 'index']);
         Route::get('profil-lembaga', [ProfileLembagaAdminController::class, 'index']);
         Route::get('latar-belakang', [LatarBelakangAdminController::class, 'index']);
-        
-        
+
+
+        Route::get('pengeluaran', [PengeluaranController::class, 'index'])->name('admin.pengeluaran.index');
+        Route::post('pengeluaran/import', [PengeluaranController::class, 'import'])->name('admin.pengeluaran.import');
+        Route::delete('pengeluaran/{id}', [PengeluaranController::class, 'destroy'])->name('admin.pengeluaran.destroy');
+
+        Route::get('penerimaan', [PenerimaanController::class, 'index'])->name('admin.penerimaan.index');
+        Route::post('penerimaan/import', [PenerimaanController::class, 'import'])->name('admin.penerimaan.import');
+        Route::delete('penerimaan/{id}', [PenerimaanController::class, 'destroy'])->name('admin.penerimaan.destroy');
     });
 });
 

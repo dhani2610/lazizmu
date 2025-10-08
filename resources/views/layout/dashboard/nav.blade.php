@@ -35,6 +35,7 @@
                         <li><a class="dropdown-item" href="{{ url('./content/news') }}">Berita</a></li>
                         <li><a class="dropdown-item" href="{{ url('./content/artikel') }}">Artikel</a></li>
                         <li><a class="dropdown-item" href="{{ url('./konsultasi') }}">Konsultasi</a></li>
+                        <li><a class="dropdown-item" href="{{ url('./penyaluran-dana') }}">Penyaluran Dana</a></li>
                     </ul>
                 </li>
                 <li class="nav-item">
