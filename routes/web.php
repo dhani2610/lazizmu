@@ -30,6 +30,8 @@ use App\Http\Controllers\Admin\VisiMisiAdminController;
 use App\Http\Controllers\Admin\StrukturOrganisasiAdminController;
 use App\Http\Controllers\Dashboard\StrukturManajemenController;
 use App\Http\Controllers\Admin\LatarBelakangAdminController;
+use App\Http\Controllers\Admin\AffiliatorUserController;
+use App\Http\Controllers\PencairanKomisiController;
 use Livewire\Livewire;
 
 // user
@@ -70,8 +72,10 @@ Route::middleware('auth')->group(function () {
         Route::get('dashboard', [DashboardAdminController::class, 'index'])->name('admin.dashboard');
         Route::get('/logout', [LoginController::class, 'logout'])->name('logout');
         Route::resource('users', UserAdminController::class);
+        Route::resource('affiliator', AffiliatorUserController::class);
         Route::get('kategori-donasi', [KategoriDonasiAdminController::class, 'index']);
         Route::get('donasi', [DonasiController::class, 'index']);
+        Route::get('pencairan-komisi', [PencairanKomisiController::class, 'index']);
         Route::get('kategori-berita', [KategoriBeritaAdmin::class, 'index']);
         Route::get('berita', [BeritaAdminController::class, 'index']);
         Route::get('banks', [BankController::class, 'index']);

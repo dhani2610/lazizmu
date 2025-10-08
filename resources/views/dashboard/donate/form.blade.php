@@ -82,6 +82,9 @@
                                 value="{{ session('user_phone') }}" @endif>
                         </div>
 
+                        <input type="hidden" name="id_reff" value="{{ Request::get('reff') }}">
+                        <input type="hidden" name="konten_id" value="{{ Request::get('konten_id') }}">
+
                         <!-- Pilihan Bank -->
                         <div class="mb-3">
                             <label for="bank" class="form-label">Pilih Bank</label>

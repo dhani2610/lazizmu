@@ -23,14 +23,14 @@
                     @endphp
                     <div class="row mb-3 align-items-center">
                         <div class="col-3">
-                            <a href="{{ url('/berita-detail/' . Str::slug($artikel->judul)) }}"
+                            <a href="{{ url('/berita-detail/' . $encryptedId) }}"
                                 class="text-decoration-none">
                                 <img src="{{ asset(Storage::url($artikel->file_path)) }}" class="img-artikel"
                                     alt="...">
                             </a>
                         </div>
                         <div class="col-9">
-                            <a href="{{ url('/berita-detail/' . Str::slug($artikel->judul)) }}"
+                            <a href="{{ url('/berita-detail/' . $encryptedId) }}"
                                 class="text-dark text-decoration-none fw-bold">
                                 {{ $artikel->judul }}
                             </a>

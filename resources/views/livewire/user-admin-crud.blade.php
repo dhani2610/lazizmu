@@ -14,6 +14,8 @@
                     <th class="px-4 py-2 border">Email</th>
                     <th class="px-4 py-2 border">Role</th>
                     <th class="px-4 py-2 border">Phone</th>
+                    <th class="px-4 py-2 border">% Affiliator</th>
+                    <th class="px-4 py-2 border">KODE</th>
                     <th class="px-4 py-2 border">Actions</th>
                 </tr>
             </thead>
@@ -24,6 +26,8 @@
                         <td class="px-4 py-2 border">{{ $user->email }}</td>
                         <td class="px-4 py-2 border">{{ ucfirst($user->role) }}</td>
                         <td class="px-4 py-2 border">{{ ucfirst($user->phone) }}</td>
+                        <td class="px-4 py-2 border">{{ $user->persentase_affiliator.'%' }}</td>
+                        <td class="px-4 py-2 border">{{ $user->kode_ref ?? '-' }}</td>
                         <td class="flex px-4 py-2 space-x-2 border">
                             <button wire:click="openEditModal({{ $user->id }})"
                                 class="px-2 py-1 text-white bg-green-500 rounded">
@@ -86,12 +90,20 @@
                             <option value="">Select Role</option>
                             <option value="admin">Admin</option>
                             <option value="donatur">Donatur</option>
+                            <option value="affiliator">Affiliator</option>
                         </select>
                         @error('role')
                             <span class="text-red-500">{{ $message }}</span>
                         @enderror
                     </div>
 
+                    <div>
+                        <label class="block font-medium">Persentase Affiliate (%)</label>
+                        <input type="number" wire:model.defer="persentase_affiliator" class="w-full p-2 border rounded">
+                        @error('persentase_affiliator')
+                            <span class="text-red-500">{{ $message }}</span>
+                        @enderror
+                    </div>
                     <div>
                         <label class="block font-medium">Password</label>
                         <input type="password" wire:model.defer="password" class="w-full p-2 border rounded">
@@ -148,8 +160,16 @@
                             <option value="">Select Role</option>
                             <option value="admin">Admin</option>
                             <option value="donatur">Donatur</option>
+                            <option value="affiliator">Affiliator</option>
                         </select>
                         @error('role')
+                            <span class="text-red-500">{{ $message }}</span>
+                        @enderror
+                    </div>
+                    <div>
+                        <label class="block font-medium">Persentase Affiliate (%)</label>
+                        <input type="number" wire:model.defer="persentase_affiliator" class="w-full p-2 border rounded">
+                        @error('persentase_affiliator')
                             <span class="text-red-500">{{ $message }}</span>
                         @enderror
                     </div>

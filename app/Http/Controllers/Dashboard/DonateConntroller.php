@@ -5,11 +5,13 @@ namespace App\Http\Controllers\Dashboard;
 use App\Http\Controllers\Controller;
 use App\Livewire\SosialAkun;
 use App\Models\Bank;
+use App\Models\Berita;
 use App\Models\Donasi;
 use App\Models\Donatur;
 use App\Models\History;
 use App\Models\Sosial_akun;
 use App\Models\Transaksi;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Validation\ValidationException;
@@ -44,6 +46,8 @@ class DonateConntroller extends Controller
                 'phone' => 'required',
                 'bank' => 'required|exists:bank,id',
                 'pesan' => 'nullable|string|max:500',
+                'id_reff' => 'nullable',
+                'konten_id' => 'nullable',
             ], [
                 'slug.required' => 'slug harus ada',
                 'jumlah.required' => 'Kolom jumlah wajib diisi.',
@@ -68,6 +72,33 @@ class DonateConntroller extends Controller
                 'status' => 'pending',
             ]);
             $kodeUnik = rand(0, 999);
+
+            $persentase = 0;
+            $komisi = 0;
+
+             if (empty($request->id_reff)) {
+                $validatedData['id_reff'] = null;
+            }
+            if (empty($request->konten_id)) {
+                $validatedData['konten_id'] = null;
+            }
+
+            $kontenCheckKomisi = Berita::where('id', $validatedData['konten_id'])->first();
+            if (!empty($kontenCheckKomisi)) {
+                $persentase = $kontenCheckKomisi->persentase;
+            }else{
+                $persentase = 0;
+            }
+            if (!empty($validatedData['id_reff'])) {
+                $donaturReff = User::where('id', $validatedData['id_reff'])->first();
+                if (!empty($donaturReff)) {
+                    $komisi = ($persentase / 100) * $validatedData['jumlah'];
+                    // dd($donaturReff,$komisi);
+                }else{
+                    $komisi = 0;
+                }
+            }
+           
             $transaksi = Transaksi::create([
                 'donatur_id' => $donatur->id,
                 'donasi_id' => Crypt::decrypt($validatedData['id']),
@@ -75,6 +106,10 @@ class DonateConntroller extends Controller
                 'jumlah' => $validatedData['jumlah'],
                 'kode_unik' => $kodeUnik,
                 'total' => $validatedData['jumlah'] + $kodeUnik,
+                'jumlah' => $validatedData['jumlah'],
+                'id_reff' => $validatedData['id_reff'],
+                'konten_id' => $validatedData['konten_id'],
+                'komisi' => $komisi,
                 'status' => 'pending',
             ]);
             if(session('user_role') == 'donatur'){

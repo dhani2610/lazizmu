@@ -19,6 +19,8 @@ class LoginController extends Controller
                 redirect()->route('admin.dashboard')->send();
             } elseif ($role === 'donatur') {
                 redirect()->route('donatur.dashboard')->send();
+            } elseif ($role === 'affiliator') {
+                redirect()->route('admin.dashboard')->send();
             }
         }
     }
@@ -44,6 +46,8 @@ class LoginController extends Controller
                 return redirect()->intended('/admin/dashboard');
             } else if (Auth::user()->role == 'donatur') {
                 return redirect()->intended('/donatur/dashboard');
+            } else if (Auth::user()->role == 'affiliator') {
+                return redirect()->intended('/admin/dashboard');
             }
         }
         return redirect('/login')->withErrors([

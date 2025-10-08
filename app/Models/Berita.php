@@ -14,6 +14,9 @@ class Berita extends Model
         'status',
         'images_id',
         'kategori_berita_id',
+        'created_by',
+        'donasi_id',
+        'persentase',
     ];
     public function image()
     {

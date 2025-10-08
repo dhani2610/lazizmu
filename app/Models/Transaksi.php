@@ -16,6 +16,9 @@ class Transaksi extends Model
         'total',
         'jumlah_transfer',
         'status',
+        'komisi',
+        'id_reff',
+        'konten_id',
     ];
     public function donatur()
     {

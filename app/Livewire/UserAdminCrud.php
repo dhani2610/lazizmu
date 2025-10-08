@@ -15,14 +15,15 @@ class UserAdminCrud extends Component
     public $search = ''; // Pencarian
     public $userId; // ID untuk Edit
     public $deleteId; // ID untuk Delete
-    public $name, $email, $phone, $role, $password; // Input form
+    public $name, $email, $phone, $role, $password,$persentase_affiliator; // Input form
 
     protected $rules = [
         'name' => 'required|string|max:255',
         'email' => 'required|email|unique:users,email',
         'phone' => 'nullable|string|max:15',
-        'role' => 'required|in:admin,donatur',
+        'role' => 'required|in:admin,donatur,affiliator',
         'password' => 'required',
+        'persentase_affiliator' => 'nullable|integer',
     ];
 
     public function render()
@@ -49,6 +50,7 @@ class UserAdminCrud extends Component
         $this->email = $user->email;
         $this->phone = $user->phone;
         $this->role = $user->role;
+        $this->persentase_affiliator = $user->persentase_affiliator;
         $this->isOpen = true; // Modal Edit
     }
 
@@ -65,6 +67,7 @@ class UserAdminCrud extends Component
         $this->email = '';
         $this->phone = '';
         $this->role = '';
+        $this->persentase_affiliator = '';
         $this->password = '';
     }
 
@@ -84,6 +87,7 @@ class UserAdminCrud extends Component
                 'email' => $this->email,
                 'phone' => $this->phone,
                 'role' => $this->role,
+                'persentase_affiliator' => $this->persentase_affiliator,
                 'password' => Hash::make($this->password),
             ]
         );
