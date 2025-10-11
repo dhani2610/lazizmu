@@ -16,6 +16,17 @@
             <form action="{{ route('register') }}" method="POST">
                 @csrf
                 <div class="input-group">
+                    <label for="name">Sebagai</label>
+                    <select name="role" id="" class="form-control">
+                        <option value="donatur">Donatur</option>
+                        <option value="masyarakat">Masyarakat</option>
+                        <option value="operator ambulance">Operator Ambulance</option>
+                    </select>
+                    @error('role')
+                        <span class="text-red-500">{{ $message }}</span>
+                    @enderror
+                </div>
+                <div class="input-group">
                     <label for="name">Nama</label>
                     <input name="name" type="text" placeholder="Your Name" value="{{ old('name') }}">
                     @error('name')

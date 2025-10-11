@@ -21,7 +21,7 @@ class UserAdminCrud extends Component
         'name' => 'required|string|max:255',
         'email' => 'required|email|unique:users,email',
         'phone' => 'nullable|string|max:15',
-        'role' => 'required|in:admin,donatur,affiliator',
+        'role' => 'required|in:admin,donatur,affiliator,masyarakat,operator ambulance',
         'password' => 'required',
         'persentase_affiliator' => 'nullable|integer',
     ];

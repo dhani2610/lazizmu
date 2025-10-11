@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Dashboard\PenyaluranDanaController;
+use App\Http\Controllers\LayananAmbulanceController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Dashboard\HomeController;
 use App\Http\Controllers\Admin\UserAdminController;
@@ -32,6 +33,8 @@ use App\Http\Controllers\Admin\StrukturOrganisasiAdminController;
 use App\Http\Controllers\Dashboard\StrukturManajemenController;
 use App\Http\Controllers\Admin\LatarBelakangAdminController;
 use App\Http\Controllers\Admin\AffiliatorUserController;
+use App\Http\Controllers\AmbulanceController;
+use App\Http\Controllers\Admin\AmbulanceAdminController;
 use App\Http\Controllers\PencairanKomisiController;
 use App\Http\Controllers\PenerimaanController;
 use App\Http\Controllers\PengeluaranController;
@@ -50,6 +53,7 @@ Route::get('visi-misi', [VisiMisiController::class, 'index']);
 Route::get('content/news', [BeritaViewController::class, 'index']);
 Route::get('content/artikel', [ArtikelViewController::class, 'index']);
 Route::get('konsultasi', [KonsultasiController::class, 'index']);
+// Route::get('layanan-ambulance', [AmbulanceAdminController::class, 'index']);
 Route::get('penyaluran-dana', [PenyaluranDanaController::class, 'index']);
 Route::get('donasi/{url}', [DonasiDetailController::class, 'index']);
 Route::post('donate-proses', [DonateConntroller::class, 'donateProses']);
@@ -65,6 +69,9 @@ Route::get('/login', [LoginController::class, 'index'])->name('login');
 Route::get('/daftar', [LoginController::class, 'daftar'])->name('daftar');
 Route::post('/register', [LoginController::class, 'register'])->name('register');
 Route::post('/check-login', [LoginController::class, 'checkLogin'])->name('check');
+
+Route::get('layanan-ambulance', [LayananAmbulanceController::class, 'index'])->name('ambulance.form');
+Route::post('layanan-ambulance/store', [LayananAmbulanceController::class, 'store'])->name('ambulance.store');
 
 
 
@@ -99,6 +106,14 @@ Route::middleware('auth')->group(function () {
         Route::get('penerimaan', [PenerimaanController::class, 'index'])->name('admin.penerimaan.index');
         Route::post('penerimaan/import', [PenerimaanController::class, 'import'])->name('admin.penerimaan.import');
         Route::delete('penerimaan/{id}', [PenerimaanController::class, 'destroy'])->name('admin.penerimaan.destroy');
+
+
+        Route::get('ambulance', [AmbulanceAdminController::class, 'index'])->name('admin.ambulance.index');
+        Route::post('ambulance/assign/{id}', [AmbulanceAdminController::class, 'assignDriver'])->name('admin.ambulance.assign');
+        Route::post('ambulance/update-status/{id}', [AmbulanceAdminController::class, 'updateStatus'])->name('admin.ambulance.status');
+        Route::delete('ambulance/delete/{id}', [AmbulanceAdminController::class, 'destroy'])
+    ->name('admin.ambulance.delete');
+
     });
 });
 

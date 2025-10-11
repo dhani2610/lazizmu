@@ -48,6 +48,8 @@ class LoginController extends Controller
                 return redirect()->intended('/donatur/dashboard');
             } else if (Auth::user()->role == 'affiliator') {
                 return redirect()->intended('/admin/dashboard');
+            } else if (Auth::user()->role == 'masyarakat' || Auth::user()->role == 'operator ambulance') {
+                return redirect()->intended('/admin/dashboard');
             }
         }
         return redirect('/login')->withErrors([
@@ -77,6 +79,7 @@ class LoginController extends Controller
             'email' => 'required|email|unique:users,email',
             'phone' => 'required|numeric',
             'password' => 'required|min:6|confirmed',
+            'role' => 'required|string',
         ]);
 
         User::create([
@@ -84,7 +87,7 @@ class LoginController extends Controller
             'email' => $request->input('email'),
             'phone' => $request->input('phone'),
             'password' => Hash::make($request->input('password')),
-            'role' => 'donatur',
+            'role' => $request->input('role'),
         ]);
 
         return redirect('/login')->with('success', 'Registration successful. Please login.');

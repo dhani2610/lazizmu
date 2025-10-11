@@ -1,7 +1,7 @@
 <div class="hidden text-gray-200 bg-gray-900 border-r border-gray-800 md:w-64 md:flex-col lg:flex" id="mobileMenu">
     <div class="flex flex-col h-full pt-5 overflow-y-auto">
         <div class="flex flex-col h-full">
-            @if (session('user_role') == 'admin')
+            @if (auth()->user()->role == 'admin')
                 <div class="px-4 space-y-4">
                     <nav class="space-y-1 bg-top bg-cover">
                         <a href="{{ url('admin/dashboard') }}"
@@ -98,7 +98,8 @@
                     </div>
                     <div>
 
-                        @if (session('user_role') == 'admin')
+
+                        @if (auth()->user()->role == 'admin')
                             <p class="px-4 text-xs font-semibold tracking-widest text-gray-400 uppercase">Laporan</p>
 
                             <a href="{{ url('admin/penerimaan') }}"
@@ -280,7 +281,7 @@
 
 
                 </div>
-            @elseif (session('user_role') == 'donatur')
+            @elseif (auth()->user()->role == 'donatur')
                 <div class="px-4 space-y-4">
                     <nav class="space-y-1 bg-top bg-cover">
                         <a href="{{ url('donatur/dashboard') }}"
@@ -334,7 +335,7 @@
                         </nav>
                     </div>
                 </div>
-            @elseif (session('user_role') == 'affiliator')
+            @elseif (auth()->user()->role == 'affiliator')
                 <nav class="space-y-1 bg-top bg-cover">
                     <a href="{{ url('donatur/dashboard') }}"
                         class="items-center rounded-lg px-4 py-2.5 text-sm font-medium text-gray-200 group
@@ -382,6 +383,30 @@
                 </a>
             @endif
 
+
+            <div class="px-4 space-y-4">
+
+                @if (auth()->user()->role == 'admin' ||
+                        auth()->user()->role == 'operator ambulance' ||
+                        auth()->user()->role == 'masyarakat')
+                    <p class="px-4 text-xs font-semibold tracking-widest text-gray-400 uppercase">Layanan</p>
+
+                    <a href="{{ url('admin/ambulance') }}"
+                        class="items-center rounded-lg px-4 py-2.5 text-sm font-medium text-gray-200 group
+                  flex cursor-pointer transition-all duration-200 hover:bg-gray-800">
+                        <span class="flex items-center justify-center">
+                            <span class="flex items-center justify-center">
+                                <span class="flex items-center justify-center flex-shrink-0 w-5 h-5 mr-4">
+                                    <span class="flex items-center justify-center w-full h-full">
+                                        <i class="bi bi-send-check"></i>
+                                    </span>
+                                </span>
+                            </span>
+                        </span>
+                        <span>Ambulance</span>
+                    </a>
+                @endif
+            </div>
 
             <div class="pb-4 mt-auto">
                 <nav class="bg-top bg-cover">

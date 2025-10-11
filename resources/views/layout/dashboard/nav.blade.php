@@ -41,6 +41,9 @@
                 <li class="nav-item">
                     <a class="nav-link" aria-current="page" href="{{ url('./donasi-explore') }}">Program</a>
                 </li>
+                <li class="nav-item">
+                    <a class="nav-link" aria-current="page" href="{{ url('./layanan-ambulance') }}">Layanan Ambulance</a>
+                </li>
             </ul>
             <div class="ms-auto">
                 <a href="{{ url('./kalkulator-zakat') }}" class="btn btn-warning me-5 rounded-3" type="button"
